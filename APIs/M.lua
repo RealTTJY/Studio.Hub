@@ -25,7 +25,6 @@
     v3.0.2  |  2026-07-16  |  Roblox Script
     
     Author: TTJY Studio
-    Github: https://github.com/Yumiara/SSL-TTJY
     License: ND ( No Derivatives )
     
      _____ ____  
@@ -13072,7 +13071,7 @@ local FreeLoad, KeyLoad = {
     };
     [1235188606] = {
         File = "1235188606";
-        Version = "DA_V3.93";
+        Version = "DA_V3.95";
         Included = {"CorePackage", "LoadUILib", "IntroLib", "Windy", "ClientPackage", "CoruTask", "CommonF", "ESPPackage"};
     };
     [3647333358] = {
