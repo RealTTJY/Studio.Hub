@@ -104,7 +104,7 @@ Config.Events.Solstice.Minigame = Config.Events.Solstice.Minigame or "Stars";
 Config.Events.Halloween = Config.Events.Halloween or {};
 
 return {
-    Version = "DA_V3.93";
+    Version = "DA_V3.95";
     Function = function(CorePackage, WindLib, IntroLib, Windy, ClientPackage, CoruTask, CommonF, ESPF)
         local CoreConnection    = {};
         local CoreDestroyed     = false;
@@ -1431,7 +1431,7 @@ return {
 
                                 if not BreathData and rawget(v, "BreathFuelValue") and v.IsLocalPlayer then
                                     BreathData = v;
-                                elseif not REQ.Riding and rawget(v, "GetClosest") and rawget(v, "_isMovementType") then
+                                elseif not REQ.Riding and rawget(v, "GetClosest") and rawget(v, "_update") then
                                     REQ.Riding = v;
                                 elseif not REQ.DragonClass and rawget(v, "_setFly") then
                                     REQ.DragonClass = v;
@@ -1440,7 +1440,7 @@ return {
                         end;
 
                         local Common = BreathData and REQ.Riding and REQ.DragonClass;
-
+                        warn(Common)
                         if CurrentWorld ~= "Solstice2026" then
                             if Common and FishingClient and NodeClass and UPs then break; end;
                         elseif Common then break; end; GCs = getgc(true); twait(3);
