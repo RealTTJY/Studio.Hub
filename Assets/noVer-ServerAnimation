@@ -120,6 +120,7 @@ local Emotes = {
 	{A = "77906334495137"; N = "Scenario"; V = "55 Robux"};
 	{A = "71112973269174"; N = "cute sitting with legs out"; V = "55 Robux"};
 	{A = "111138470711385"; N = "Harley Dance"; V = "55 Robux"};
+	{A = "117722192552703"; N = "Jump - BLACKPINK [BEST] [OG]"; V = "55 Robux"};
 };
 
 local Bundles = {
@@ -157,6 +158,14 @@ local Bundles = {
 			Walk = "10921162768"; Run = "10921157929"; Fall = "10921159222";
 			Jump = "10921160088"; Climb = "10921154678"; Swim = "10921161002";
 			IdleSwim = "10922757002"; Idle1 = "10921155160"; Idle2 = "10921155867";
+			Pose = "10921156883";
+		};
+	};
+	{
+		N = "Maliss's"; V = "??? Robux"; P = "Walk"; A = {
+			Walk = "81931167118728"; Run = "118375157537412"; Fall = "10921159222";
+			Jump = "10921160088"; Climb = "10921154678"; Swim = "10921161002";
+			IdleSwim = "10922757002"; Idle1 = "85735421117197"; Idle2 = "136463789054516";
 			Pose = "10921156883";
 		};
 	};
