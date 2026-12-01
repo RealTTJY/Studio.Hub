@@ -187,10 +187,11 @@ Config.WitchTrial = Config.WitchTrial or {};
 Config.WitchTrial.ESP = Config.WitchTrial.ESP or {};
 Config.HalloweenTrial = Config.HalloweenTrial or {};
 Config.HalloweenTrial.ESP = Config.HalloweenTrial.ESP or {};
+Config.ChristmasTrial = Config.ChristmasTrial or {};
 Config.AFKPlays = Config.AFKPlays or {};
 
 return {
-    Version = "TheMimicV3.D17";
+    Version = "TheMimicV3.D18";
     Function = function(CorePackage, WindLib, IntroLib, Windy, ClientPackage, CoruTask, CommonF, ESPF, PromptPackage, DownloadPackage, QueuePack)
         local CoreConnection    = {};
         local CoreDestroyed     = false;
@@ -235,6 +236,7 @@ return {
                                   elseif PlaceId == 7618863566 then "Jigoku"
                                   elseif PlaceId == 7068738088 or PlaceId == 7068951438 or PlaceId == 7068739000 or PlaceId == 7068951914 or PlaceId == 7068740106 or PlaceId == 7068952294 then "WitchTrial"
                                   elseif PlaceId == 7633631103 or PlaceId == 7633631351 or PlaceId == 7633631511 then "HalloweenTrial"
+                                  elseif PlaceId == 8311299084 then "ChristmasTrial" -- NM
                                   elseif PlaceId == 11126398230 then "NMCS"
                                   elseif PlaceId == 16750505007 then "Ken"
                                   elseif PlaceId == 6243699076 then "Lobby"
@@ -1600,9 +1602,9 @@ return {
                             if Prox.Enabled then
                                 fireproximityprompt(Prox);
                             end; twait(0.1);
-                        end; break;
+                        end; return true;
                     end;
-                end;
+                end; return false;
             elseif where == "Father/Isamu" then
                 W.Section3.IsamuAI.Hitbox.CanTouch = false;
             elseif where == "Father/Auto" then
@@ -3267,6 +3269,109 @@ return {
                 end;
             end; ESPF.Visible(where, true, true);
         end;
+        Functions.CTFunc = function(self, where)
+            local CTQuests = W.Quests; if where == "Repair" then
+                local Q1 = CTQuests["1"]; self:CTFunc("Talk");
+                local RepairPoint = Q1.Items.RepairPoint;
+                if FindFirstChild(Q1.Items, "Controls") then
+                    local Controls = Q1.Items.Controls;
+                    CAMERAOBJECT = Controls;
+                    Tp(HumRSelf, Controls.CFrame, 0.3);
+                    tk.delay(0.5, function()
+                        fireproximityprompt(Controls.ObjectivePrompt);
+                        CAMERAOBJECT = EMPTY_OBJECT;
+                    end); Functions:CKey(VIM, Enum.KeyCode.E); twait(0.5);
+                end; if FindFirstChild(Q1.Items, "Ropes") then
+                    local Ropes = Q1.Items.Ropes;
+                    CAMERAOBJECT = Ropes;
+                    Tp(HumRSelf, Ropes.CFrame, 0.3);
+                    tk.delay(0.5, function()
+                        fireproximityprompt(Ropes.ObjectivePrompt);
+                        CAMERAOBJECT = EMPTY_OBJECT;
+                    end); Functions:CKey(VIM, Enum.KeyCode.E); twait(0.5);
+                end; if FindFirstChild(Q1.Items, "Extinguisher") then
+                    local Extinguisher = Q1.Items.Extinguisher;
+                    CAMERAOBJECT = Extinguisher;
+                    Tp(HumRSelf, Extinguisher.CFrame, 0.3);
+                    tk.delay(0.5, function()
+                        fireproximityprompt(Extinguisher.ObjectivePrompt);
+                        CAMERAOBJECT = EMPTY_OBJECT;
+                    end); Functions:CKey(VIM, Enum.KeyCode.E); twait(0.5);
+                end; if FindFirstChild(Q1.Items, "RepairPoint") then
+                    CAMERAOBJECT = RepairPoint;
+                    Tp(HumRSelf, RepairPoint.CFrame, 0.3);
+                    tk.delay(0.5, function()
+                        fireproximityprompt(RepairPoint.ObjectivePrompt);
+                        CAMERAOBJECT = EMPTY_OBJECT;
+                    end); Functions:CKey(VIM, Enum.KeyCode.E); twait(0.5);
+                end;
+                
+                local Event = R.modules.Packet.Reliable;
+                twait(0.2 + math.clamp(self.GetPing(), 0, 100));
+                Event:FireServer("Christmas/RepairRound", true);
+                fireproximityprompt(RepairPoint.ObjectivePrompt);
+                twait(0.2 + math.clamp(self.GetPing(), 0, 100));
+                Event:FireServer("Christmas/RepairRound", true);
+                fireproximityprompt(RepairPoint.ObjectivePrompt);
+                twait(0.2 + math.clamp(self.GetPing(), 0, 100));
+                Event:FireServer("Christmas/RepairRound", true);
+            elseif where == "Collect" then
+                local CHs = GetChildren(CTQuests["2"].CollectToys); for i=1, #CHs do
+                    local v=CHs[i]; if v.Parent then
+                        CAMERAOBJECT = v;
+                        Tp(HumRSelf, v.CFrame, 0.3);
+                        tk.delay(0.5, function()
+                            CAMERAOBJECT = EMPTY_OBJECT;
+                            fireproximityprompt(v.ObjectivePrompt);
+                        end); Functions:CKey(VIM, Enum.KeyCode.E);
+                        twait(0.5);
+                    end; if i == 3 then break; end;
+                end;
+
+                local Sack = W["Santas sack"]; CAMERAOBJECT = Sack;
+                Tp(HumRSelf, Sack.CFrame*CFr(0,-10,0), 0.3); tk.delay(0.5, function()
+                    CAMERAOBJECT = EMPTY_OBJECT;
+                    fireproximityprompt(Sack.ObjectivePrompt);
+                end); Functions:CKey(VIM, Enum.KeyCode.E);
+            elseif where == "Talk" then
+                Tp(HumRSelf, W.NPCs.Elf.Elf.RootPart.CFrame, 0.3);
+                return fireproximityprompt(W.NPCs.Elf.Elf.RootPart.ObjectivePrompt, 1, true);
+            elseif where == "Key" then
+                local krampusH = GameAI.Krampus.HumanoidRootPart; CAMERAOBJECT = krampusH;
+                krampusH.KeyAttachment.ObjectivePrompt.MaxActivationDistance = 20;
+                local connection; connection = H.RenderStepped:Connect(function()
+                    Tp(HumRSelf, krampusH.CFrame + (krampusH.CFrame.LookVector * -9), 0.3);
+                end); tk.delay(2, function()
+                    CAMERAOBJECT = EMPTY_OBJECT;
+                    fireproximityprompt(krampusH.KeyAttachment.ObjectivePrompt);
+                end); Functions:CKey(VIM, Enum.KeyCode.E); twait(2); connection:Disconnect();
+
+                Tp(HumRSelf, CFr(-222, -14, -93), 0.3);
+                local Santa = W.NPCs.Santa.RootPart; CAMERAOBJECT = Santa;
+                Tp(HumRSelf, Santa.CFrame, 0.3); tk.delay(0.5, function()
+                    CAMERAOBJECT = EMPTY_OBJECT;
+                    fireproximityprompt(Santa.ObjectivePrompt);
+                end); Functions:CKey(VIM, Enum.KeyCode.E); twait(0.5);
+
+                local Event = R.modules.Packet.Reliable;
+                twait(0.2 + math.clamp(self.GetPing(), 0, 100));
+                Event:FireServer("Christmas/RepairRound", true);
+                fireproximityprompt(Santa.ObjectivePrompt);
+                twait(0.2 + math.clamp(self.GetPing(), 0, 100));
+                Event:FireServer("Christmas/RepairRound", true);
+            end;
+        end;
+        Functions.CTESP = function(state, where)
+            if not state then
+                return ESPF.Destroy(where);
+            elseif where == "Krampus" then
+                ESPF.ESP(where, GameAI.Krampus, RED, VEC10, nil, nil, false, false);
+            elseif where == "Toys" then
+                for _,v in pairs(GetChildren(W.Quests["2"].CollectToys)) do
+                    ESPF.ESP(where, v, GREEN, VEC2, nil, nil, false, false);
+                end;
+            end;
+        end;
 
         ScriptData.AutoData = (IB_NO_VIRTUALIZE(function() return {
             ClientTab = {
@@ -4182,6 +4287,30 @@ return {
                     }};
                 });
             });
+            PackChristmasTrial = (Chapter == "ChristmasTrial" and {
+                Tabs = {
+                    {Tab={at="ChristmasTrial", Title="Christmas Trial", Icon="snowflake", Path="ChristmasTrial"}, Data={
+                        {type="Toggle", Locked=true, EN="ESP Krampus", EN2="Show Krampus's hitbox", TH1="ESP Krampus", TH2="มองเห็น Krampus", Path="ESP/Krampus", Callback=function(state)
+                            return Functions.CTESP(state,"Krampus");
+                        end};
+                        {type="Toggle", Locked=true, EN="ESP Toys", EN2="Show all Toys", TH1="ESP ของเล่น", TH2="มองเห็นของเล่น", Path="ESP/Toys", Callback=function(state)
+                            return Functions.CTESP(state, "Toys");
+                        end}; {type="Space"}; {type="Space"};
+                        {type="Button", EN="Auto Repair", EN2="Teleport & repaire Santa's sleigh", TH1="ออโต้ซ่อม", TH2="วาปและซ่อมตุ๊กๆแซนต้า", Callback=function()
+                            return Functions:CTFunc("Repair");
+                        end};
+                        {type="Button", EN="Collect Toys", EN2="Teleport & collect all toys", TH1="เก็บของเล่น", TH2="วาปและเก็บของเล่นทั้งหมด", Callback=function()
+                            return Functions:CTFunc("Collect");
+                        end}; {type="Space"}; {type="Space"};
+                        {type="Button", EN="Talk", EN2="Teleport & talk with Elf", TH1="คุย", TH2="วาปไปคุยกับ Elf", Callback=function()
+                            return Functions:CTFunc("Talk");
+                        end};
+                        {type="Button", EN="Get Key", EN2="Teleport & grab the key (Need to wait a few seconds before the game let you grab.)", TH1="เก็บกุญแจ", TH2="วาปไปเก็บกุญแจ", Callback=function()
+                            return Functions:CTFunc("Key");
+                        end}; {type="Space"}; {type="Space"};
+                    }};
+                };
+            });
         }; end))();
 
         CoruTask.New("ATF@Global", function()
@@ -4830,6 +4959,7 @@ return {
                 B3C1 = Windy:CreateDynamic(Window, Tabs, ScriptData.AutoData.PackB3C1),
                 WitchTrial = Windy:CreateDynamic(Window, Tabs, ScriptData.AutoData.PackWitchTrial),
                 HalloweenTrial = Windy:CreateDynamic(Window, Tabs, ScriptData.AutoData.PackHalloweenTrial),
+                ChristmasTrial = Windy:CreateDynamic(Window, Tabs, ScriptData.AutoData.PackChristmasTrial),
                 Section = Windy:CreateDynamic(Window, Tabs, Functions:PairingSections(ScriptData.Sections)),
 
                 ExtraDiv = Window:Divider(),
