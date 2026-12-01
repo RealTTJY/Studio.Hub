@@ -755,7 +755,9 @@ local Rmine = nil; tspawn(function()
             Bug = Nav:Page("bug");
             YTV = Nav:Page("ytvid");
             Com = Nav:Page("community");
-            Settings = Nav:Page("settings")
+            Settings = Nav:Page("settings");
+
+            themimicmain = Nav:Page("themimicmain");
         }, {
             Home = {
                 {Type="Text", Text="Script not working?"},
@@ -770,6 +772,9 @@ local Rmine = nil; tspawn(function()
             },
             Tut = {
                 {Type="Text", Text="Please Select"},
+                {Type="ButtonGroup", Buttons={
+                    {Text="The Mimic", Goto="themimicmain"},
+                }},
                 {Type="ButtonGroup", Buttons={
                     {Text="YouTube Video", Goto="ytvid"},
                     {Text="Community Hub", Goto="community"},
@@ -821,6 +826,20 @@ local Rmine = nil; tspawn(function()
                 {Type="Selector", Text="Notifications", Desc="Show a popup when something happens.", Options={"All", "Errors only", "Off"}, Callback=function(v) end},
                 {Type="Button", Text="Back", Key="ESC", Back=true},
             },
+            themimicmain = {
+                {Type="Text", Text="Select a chapter to see problems and solving."},
+                {Type="ButtonGroup", Buttons={
+                    {Text="Control IV", Goto="settings"},
+                    {Text="Jealousy I", Goto="settings"},
+                    {Text="Jealousy II", Goto="settings"},
+                }},
+                {Type="ButtonGroup", Buttons={
+                    {Text="Jealousy III", Goto="settings"},
+                    {Text="Jealousy IV", Goto="settings"},
+                    {Text="Rage I", Goto="settings"},
+                }}, {Type="Divider"},
+                {Type="Button", Primary=true, Text="Back", Back=true},
+            };
         }; for TabName, Elements in pairs(AutoData) do
             local Tab = Tabs[TabName]; for i = 1, #Elements do
                 local Data = Elements[i];
@@ -13081,7 +13100,7 @@ local FreeLoad, KeyLoad = {
     };
     [2294168059] = {
         File = "2294168059";
-        Version = "TheMimicV3.D17";
+        Version = "TheMimicV3.D18";
         Included = {"CorePackage", "LoadUILib", "IntroLib", "Windy", "ClientPackage", "CoruTask", "CommonF", "ESPPackage", "PromptPackage", "DownloadPackage", "QueuePack"};
     };
     [5527989791] = {
