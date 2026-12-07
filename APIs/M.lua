@@ -12442,8 +12442,8 @@ AssetStorage.IntroLib = function()
             }; StackPop(wind, tutorialList, 1);
         end,
         Init = function(wind, tab)
-            tab:Paragraph({Title="Announcement", Desc="Updated: [FPS] OneTap V3.03 is now out!", Color="Green"});
-            tab:Paragraph({Title="Announcement", Desc="Updated: Streamer Mode is out! Check 'Core Settings'.", Color="Green"}); tab:Space();
+            tab:Paragraph({Title="Unsupported Executor", Desc="This script will soon use new Luau syntax that Roblox has released December 2nd. Your executor doesn't supported it.", Color="Green"});
+            tab:Space();
             if not LoaderSettings.BadNetwork then
                 local DiscordAPI = "https://discord.com/api/v10/invites/" .. "qeDJUKBX4K" .. "?with_counts=true&with_expiration=true";
                 local Response = (function()
