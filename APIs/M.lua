@@ -12442,7 +12442,7 @@ AssetStorage.IntroLib = function()
             }; StackPop(wind, tutorialList, 1);
         end,
         Init = function(wind, tab)
-            tab:Paragraph({Title="Unsupported Executor", Desc="This script will soon use new Luau syntax that Roblox has released December 2nd. Your executor doesn't supported it.", Color="Green"});
+            tab:Paragraph({Title="Unsupported Executor", Desc="This script will soon use new Luau syntax that Roblox has released December 2nd. Your executor doesn't supported it.", Color="Red"});
             tab:Space();
             if not LoaderSettings.BadNetwork then
                 local DiscordAPI = "https://discord.com/api/v10/invites/" .. "qeDJUKBX4K" .. "?with_counts=true&with_expiration=true";
