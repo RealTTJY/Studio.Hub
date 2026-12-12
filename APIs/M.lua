@@ -76,7 +76,8 @@ local Kicks, KickReason, GG = {
     ["TTJY_SolD"] = "[TTJY Studio] : Compatibility with Solara has been removed.\n\n<font size=\"14\">( You can get a free executor at projectreal.gg )</font>",
     ["TTJY_INFO"] = "[TTJY Studio] : getinfo not found. Please change executor.",
     ["TTJY_IDXO"] = "Your executor is '<b>Xeno</b>'. Imagine using a virus.\n\nAnyway, This executor isn't supported.\n\n<font size=\"14\">Visit ttjy-studio.vercel.app to see the list of supported executors.</font>",
-    ["TheMimicCOUNT9R1"] = "[TTJY Studio] : The Mimic Script has been temporary shutdown for Hall Of Fame update. \n\n<font size=\"14\">Visit our discord server for more info.</font>"
+    ["TheMimicCOUNT9R1"] = "[TTJY Studio] : The Mimic Script has been temporary shutdown for Hall Of Fame update. \n\n<font size=\"14\">Visit our discord server for more info.</font>";
+	["TTJY_GONE"] ="[TTJY Studio]: End Of Service, Join discord server for new script.";
 }, nil, (getgenv and getgenv()) or _G or shared;
 
 game:GetService("CoreGui").RobloxPromptGui.promptOverlay.ChildAdded:Connect(function(v)
@@ -110,6 +111,9 @@ game:GetService("CoreGui").RobloxPromptGui.promptOverlay.ChildAdded:Connect(func
         end);
 	end;
 end);
+if true then
+	KickReason="TTJY_GONE";
+end;
 
 if not GG then
     KickReason="TTJY_IDGG";
